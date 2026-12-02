@@ -1,4 +1,12 @@
 /* A continuous, wider resume sheet with readable academic typography. */
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/roboto-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
 html { font-size: 125%; scroll-padding-top: 5.25rem; }
 body { font-family: Arial, 'Helvetica Neue', 'Microsoft YaHei', 'PingFang SC', sans-serif; line-height: 1.7; }
 .resume-sheet {
@@ -42,6 +50,13 @@ body { font-family: Arial, 'Helvetica Neue', 'Microsoft YaHei', 'PingFang SC', s
 .resume-sheet .projects-grid, .resume-sheet .news-grid { gap: 0; }
 .resume-sheet .project-header h3, .resume-sheet .news-card h3 { font-size: 1.1rem; line-height: 1.5; }
 .resume-sheet .project-desc, .resume-sheet .news-desc { font-size: 1rem; line-height: 1.7; }
+.resume-sheet :is(.subtitle, .bio, .about-intro p, .about-card p, .project-desc) {
+    font-family: 'Roboto', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #111;
+}
 .resume-sheet :is(.authors-label, .author-link, .project-link) { font-size: 0.9rem; }
 .resume-sheet .news-venue { font-size: 0.85rem; }
 .resume-sheet .timeline-content { box-shadow: none; border: 0; padding: 12px 0; }
