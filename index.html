@@ -159,28 +159,20 @@
                     </div>
                 </section>
 
-                <!-- Competition achievements -->
+                <!-- Selected honors and awards -->
                 <section id="achievements" class="section" :class="{ visible: visibleSections.achievements }">
                     <div class="section-header">
-                        <i class="ri-trophy-line"></i>
-                        <h2>{{ tt('Achievements', '竞赛成果') }}</h2>
+                        <i class="ri-list-check" aria-hidden="true"></i>
+                        <h2>{{ tt('Selected Honors & Awards', '精选荣誉与奖项') }}</h2>
                         <span class="section-line"></span>
                     </div>
-                    <div class="news-grid">
-                        <div v-for="item in achievements" :key="item.title" class="news-card" :class="{ 'news-card-with-image': item.image }">
-                            <div class="news-date">
-                                <i :class="item.icon" aria-hidden="true"></i>
-                                <time :datetime="item.date.replace('.', '-')">{{ item.date }}</time>
-                            </div>
-                            <div class="news-content">
-                                <h3>{{ item.title }}</h3>
-                                <p class="news-venue">{{ item.venue }}</p>
-                            </div>
-                            <a v-if="item.image" :href="item.image" target="_blank" rel="noopener noreferrer" class="news-image-link">
-                                <img :src="item.image" :alt="item.title" class="news-image" loading="lazy">
-                            </a>
-                        </div>
-                    </div>
+                    <ul class="honors-list">
+                        <li v-for="item in achievements" :key="item.title">
+                            <a v-if="item.image" :href="item.image" target="_blank" rel="noopener noreferrer">{{ item.title }}</a><span v-else>{{ item.title }}</span>,
+                            {{ item.venue }},
+                            <time :datetime="item.date.replace('.', '-')">{{ item.date }}</time>.
+                        </li>
+                    </ul>
                 </section>
 
                 <!-- Stats -->
@@ -409,7 +401,7 @@
                     { id: 'projects', title: 'Projects' },
                     { id: 'experience', title: 'Experience' },
                     { id: 'news', title: 'News' },
-                    { id: 'achievements', title: 'Achievements' },
+                    { id: 'achievements', title: 'Selected Honors & Awards' },
                     { id: 'moments', title: 'Moments' },
                     { id: 'contact', title: 'Contact' }
                 ]);
@@ -605,8 +597,8 @@
                     },
                     navKeys: ['about', 'projects', 'experience', 'news', 'achievements', 'moments', 'contact'],
                     navTitles: {
-                        en: ['About', 'Projects', 'Experience', 'News', 'Achievements', 'Moments', 'Contact'],
-                        zh: ['关于', '项目', '经历', '动态', '竞赛成果', '瞬间', '联系']
+                        en: ['About', 'Projects', 'Experience', 'News', 'Selected Honors & Awards', 'Moments', 'Contact'],
+                        zh: ['关于', '项目', '经历', '动态', '精选荣誉与奖项', '瞬间', '联系']
                     },
                     profile: {
                         name: { en: 'Yuyang Wu', zh: '吴雨阳' },
