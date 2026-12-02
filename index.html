@@ -119,52 +119,43 @@
                 <!-- Experience -->
                 <section id="experience" class="section" :class="{ visible: visibleSections.experience }">
                     <div class="section-header">
-                        <i class="ri-time-line"></i>
+                        <i class="ri-list-check" aria-hidden="true"></i>
                         <h2>{{ tt('Experience', '经历') }}</h2>
                         <span class="section-line"></span>
                     </div>
-                    <div class="timeline">
-                        <div v-for="(item, index) in experience" :key="index" class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <div class="timeline-date">
-                                    <span>{{ item.date.split(' - ')[0] }} –</span>
-                                    <span>{{ item.date.split(' - ')[1] }}</span>
-                                </div>
-                                <div class="timeline-body">
-                                    <div class="timeline-text">
-                                        <h3>{{ item.title }}</h3>
-                                        <p class="timeline-company">{{ item.company }}</p>
-                                        <p v-if="item.desc" class="timeline-desc">{{ item.desc }}</p>
-                                    </div>
-                                    <img v-if="item.image" :src="item.image" :alt="item.company" class="timeline-badge">
-                                </div>
+                    <ol class="experience-timeline">
+                        <li v-for="(item, index) in experience" :key="index" class="experience-item">
+                            <div class="experience-date">
+                                <img v-if="item.image" :src="item.image" :alt="item.company" class="experience-logo">
+                                <span>{{ item.date.replace(' - ', ' – ') }}</span>
                             </div>
-                        </div>
-                    </div>
+                            <h3 class="experience-title">{{ item.title }}</h3>
+                            <p class="experience-company">{{ item.company }}</p>
+                            <p v-if="item.desc" class="experience-desc">{{ item.desc }}</p>
+                        </li>
+                    </ol>
                 </section>
 
                 <!-- News -->
                 <section id="news" class="section" :class="{ visible: visibleSections.news }">
                     <div class="section-header">
-                        <i class="ri-newspaper-line"></i>
+                        <i class="ri-fire-fill" aria-hidden="true"></i>
                         <h2>{{ tt('News', '动态') }}</h2>
                         <span class="section-line"></span>
                     </div>
-                    <div class="news-grid">
-                        <div v-for="item in newsItems" :key="item.title" class="news-card" :class="{ 'news-card-with-image': item.image }">
-                            <div class="news-date">
-                                <i :class="item.icon" aria-hidden="true"></i>
-                                <time :datetime="item.date.replace('.', '-')">{{ item.date }}</time>
-                            </div>
-                            <div class="news-content">
-                                <h3>{{ item.title }}</h3>
-                                <p class="news-venue">{{ item.venue }}</p>
-                            </div>
-                            <a v-if="item.image" :href="item.image" target="_blank" rel="noopener noreferrer" class="news-image-link">
-                                <img :src="item.image" :alt="item.title" class="news-image" loading="lazy">
-                            </a>
-                        </div>
+                    <div class="news-scroll-container" tabindex="0" role="region" :aria-label="tt('News', '动态')">
+                        <ul class="news-list">
+                            <li v-for="item in newsItems" :key="item.title" class="news-list-item" :class="{ 'news-list-item-with-image': item.image }">
+                                <time class="news-list-date" :datetime="item.date.replace('.', '-')">{{ item.date }}</time>
+                                <div class="news-list-copy">
+                                    <h3 class="news-list-title">{{ item.title }}</h3>
+                                    <p class="news-list-venue">{{ item.venue }}</p>
+                                </div>
+                                <a v-if="item.image" :href="item.image" target="_blank" rel="noopener noreferrer" class="news-list-image-link">
+                                    <img :src="item.image" :alt="item.title" class="news-list-image" loading="lazy">
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </section>
 
