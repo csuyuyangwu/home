@@ -175,16 +175,6 @@
                     </ul>
                 </section>
 
-                <!-- Stats -->
-                <section id="stats" class="section section-stats" :class="{ visible: visibleSections.stats }">
-                    <div class="stats-grid">
-                        <div v-for="stat in stats" :key="stat.label" class="stat-item">
-                            <div class="stat-number" :id="stat.id || null">{{ stat.value }}</div>
-                            <div class="stat-label">{{ stat.label }}</div>
-                        </div>
-                    </div>
-                </section>
-
                 <!-- Poetry -->
                 <section id="poetry" class="section section-poetry" :class="{ visible: visibleSections.poetry }">
                     <div class="poetry-box">
@@ -575,13 +565,6 @@
                 const newsItems = computed(() => news.value.filter(item => item.category !== 'competition').sort((a, b) => b.date.localeCompare(a.date)));
                 const achievements = computed(() => news.value.filter(item => item.category === 'competition').sort((a, b) => b.date.localeCompare(a.date)));
 
-                // ===== 统计数据 =====
-                const stats = ref([
-                    { value: '3', label: 'Years of Study' },
-                    { value: '3W+', label: 'Lines of Code' },
-                    { value: '', label: 'Visitors', id: 'busuanzi_value_site_uv' }
-                ]);
-
                 // ===== 资源链接 =====
                 const resourceLinks = ref([
                     { name: 'LeetCode', icon: 'ri-code-box-line', url: 'https://leetcode-cn.com/problemset/all/', desc: 'Algorithm Practice' },
@@ -648,7 +631,6 @@
                         { en: { title: 'Third-Class Academic Scholarship, CSU', venue: 'Central South University', desc: 'Received the third-class academic scholarship for the academic year.', tags: ['Award', 'Honor'] }, zh: { title: '中南大学学年三等奖学金', venue: '中南大学', desc: '获得学年三等奖学金', tags: ['奖状', '荣誉'] } },
                         { en: { title: 'Outstanding Student, CSU', venue: 'Central South University', desc: 'Received the Outstanding Student award for the 2023–2024 academic year at Central South University in March 2025.', tags: ['Award', 'Honor'] }, zh: { title: '中南大学优秀学生', venue: '中南大学', desc: '2025 年 3 月，荣获中南大学 2023–2024 学年优秀学生称号。', tags: ['奖状', '荣誉'] } }
                     ],
-                    stats: { en: ['Years of Study', 'Lines of Code', 'Visitors'], zh: ['年学习时间', '代码行数', '访客数'] },
                     resourceLinks: {
                         en: [{ name: 'LeetCode', desc: 'Algorithm Practice' }, { name: 'Coding Interviews', desc: 'Interview Guide' }, { name: 'GitHub', desc: 'Open Source Community' }],
                         zh: [{ name: 'LeetCode', desc: '算法训练' }, { name: '剑指 Offer', desc: '面试宝典' }, { name: 'GitHub', desc: '开源社区' }]
@@ -717,11 +699,6 @@
                         item.tags = [...d.tags];
                     });
 
-                    // stats
-                    stats.value.forEach((s, i) => {
-                        s.label = i18n.stats[L][i];
-                    });
-
                     // resourceLinks
                     resourceLinks.value.forEach((link, i) => {
                         link.name = i18n.resourceLinks[L][i].name;
@@ -777,7 +754,7 @@
                 // ===== 可见区域状态 =====
                 const visibleSections = reactive({
                     about: false, projects: false,
-                    experience: false, news: false, achievements: false, moments: false, stats: false, poetry: false, links: false
+                    experience: false, news: false, achievements: false, moments: false, poetry: false, links: false
                 });
 
                 // ===== 打字效果 =====
@@ -921,12 +898,6 @@
                         jinrishici.load(r => { poetry.value = r.data.content; });
                     };
                     document.body.appendChild(js);
-
-                    // 访客统计
-                    const bs = document.createElement('script');
-                    bs.src = '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-                    bs.async = true;
-                    document.body.appendChild(bs);
                 };
 
                 // ===== 更新页面标题 =====
@@ -965,7 +936,7 @@
                     lang, tt, toggleLang, showWechat, openWechat, closeWechat,
                     showEmail, openEmail, closeEmail, isSpecialLink, handleSocialClick,
                     site, navLinks, profile, socialLinks, about, projects,
-                    experience, news, newsItems, achievements, stats, resourceLinks, typedText, hitokoto, poetry,
+                    experience, news, newsItems, achievements, resourceLinks, typedText, hitokoto, poetry,
                     momentPhotos, carouselTrack, scrollCarousel,
                     pauseCarousel, resumeCarousel, currentYear, visibleSections
                 };
