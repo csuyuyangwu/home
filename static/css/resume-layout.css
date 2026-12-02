@@ -57,10 +57,10 @@ body { font-family: Arial, 'Helvetica Neue', 'Microsoft YaHei', 'PingFang SC', s
 
 .honors-list { margin: 0 0 15px 30px; padding: 0; list-style: disc; font-size: 16px; line-height: 1.6; }
 .honors-list li { overflow-wrap: anywhere; }
-.honors-list a { color: #2a7ae2; text-decoration: none; }
-.honors-list a:visited { color: #1756a9; }
-.honors-list a:hover { color: #111; text-decoration: underline; }
-.honors-list a:focus-visible { text-decoration: underline; }
+.honors-list a, .news-list-title a { color: #2a7ae2; text-decoration: none; }
+.honors-list a:visited, .news-list-title a:visited { color: #1756a9; }
+.honors-list a:hover, .news-list-title a:hover { color: #111; text-decoration: underline; }
+.honors-list a:focus-visible, .news-list-title a:focus-visible { text-decoration: underline; }
 .honors-list time { white-space: nowrap; }
 
 .news-scroll-container {
@@ -88,13 +88,10 @@ body { font-family: Arial, 'Helvetica Neue', 'Microsoft YaHei', 'PingFang SC', s
     line-height: 1.6;
 }
 .news-list-item:last-child { margin-bottom: 0; }
-.news-list-item-with-image { grid-template-columns: 65px minmax(0, 1fr) 72px; }
 .news-list-date { grid-column: 1; grid-row: 1; color: #555; font-weight: 500; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .news-list-copy { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
 .news-list-title { font-size: 16px; font-weight: 400; line-height: 1.6; }
 .news-list-venue { font-size: 14px; color: var(--text-secondary); font-style: italic; }
-.news-list-image-link { grid-column: 3; grid-row: 1; display: block; border-radius: 3px; }
-.news-list-image { display: block; width: 72px; max-height: 56px; object-fit: contain; }
 
 .experience-timeline { position: relative; list-style: none; margin: 0; padding: 0; }
 .experience-timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - 2.5px); width: 5px; background: #333; }
@@ -146,9 +143,8 @@ body { font-family: Arial, 'Helvetica Neue', 'Microsoft YaHei', 'PingFang SC', s
     .experience-date, .experience-item:nth-child(even) .experience-date { justify-content: flex-start; font-size: 14px; }
     .experience-title { font-size: 16px; }
     .news-scroll-container { padding: 12px; }
-    .news-list-item, .news-list-item-with-image { grid-template-columns: 58px minmax(0, 1fr); gap: 0 10px; }
+    .news-list-item { grid-template-columns: 58px minmax(0, 1fr); gap: 0 10px; }
     .news-list-date { font-size: 14px; padding-top: 2px; }
-    .news-list-image-link { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 4px; }
     .resume-sheet .footer-content { align-items: flex-start; text-align: left; }
     .resume-sheet .contact-items { justify-content: flex-start; }
 }

@@ -145,15 +145,15 @@
                     </div>
                     <div class="news-scroll-container" tabindex="0" role="region" :aria-label="tt('News', '动态')">
                         <ul class="news-list">
-                            <li v-for="item in newsItems" :key="item.title" class="news-list-item" :class="{ 'news-list-item-with-image': item.image }">
+                            <li v-for="item in newsItems" :key="item.title" class="news-list-item">
                                 <time class="news-list-date" :datetime="item.date.replace('.', '-')">{{ item.date }}</time>
                                 <div class="news-list-copy">
-                                    <h3 class="news-list-title">{{ item.title }}</h3>
+                                    <h3 class="news-list-title">
+                                        <a v-if="item.image" :href="item.image" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                                        <span v-else>{{ item.title }}</span>
+                                    </h3>
                                     <p class="news-list-venue">{{ item.venue }}</p>
                                 </div>
-                                <a v-if="item.image" :href="item.image" target="_blank" rel="noopener noreferrer" class="news-list-image-link">
-                                    <img :src="item.image" :alt="item.title" class="news-list-image" loading="lazy">
-                                </a>
                             </li>
                         </ul>
                     </div>
