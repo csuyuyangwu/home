@@ -91,6 +91,11 @@
                     </div>
                     <div class="projects-grid">
                         <div v-for="project in projects" :key="project.title" class="project-card project-featured">
+                            <a :href="project.image" target="_blank" rel="noopener noreferrer" class="project-image"
+                                :title="tt('View full-size image', '查看原图')"
+                                :aria-label="tt('View full-size image: ', '查看原图：') + project.title">
+                                <img :src="project.image" :alt="project.title" @error="e => e.target.style.display='none'">
+                            </a>
                             <div class="project-info">
                                 <div class="project-header">
                                     <i :class="project.icon"></i>
@@ -108,9 +113,6 @@
                                 <a v-if="project.github" :href="project.github" target="_blank" class="project-link">
                                     <i class="ri-github-fill"></i> {{ tt('View Project', '查看项目') }}
                                 </a>
-                            </div>
-                            <div class="project-image">
-                                <img :src="project.image" :alt="project.title" @error="e => e.target.style.display='none'">
                             </div>
                         </div>
                     </div>
